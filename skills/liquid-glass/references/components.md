@@ -53,7 +53,7 @@ export default function Demo() {
 - Every button of a dense form: keep the glass for the action that matters.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/button.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/button.json
 ```
 
 > The button underneath is UI SDK's, so Button needs `@ui-sdk/core` and `@ui-sdk/react`. Return a Promise from `onClick` and the button stays pending until it settles: it ignores further presses and says so to screen readers. The install command adds both packages at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -225,12 +225,12 @@ export default function Demo() {
   return (
     <div className="flex flex-col items-center gap-6 text-center">
       <div>
-        <p className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">Free and open source</p>
-        <p className="mt-2 text-base text-neutral-600 dark:text-neutral-400">MIT licensed. Copy the files, they are yours.</p>
+        <p className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">Your own element</p>
+        <p className="mt-2 text-base text-neutral-600 dark:text-neutral-400">asChild puts the glass on a link. Navigation stays yours.</p>
       </div>
       <GlassButton asChild material="tinted" size="lg" icon={<HugeiconsIcon icon={ArrowUpRight01Icon} />} className="bg-violet-600 text-white">
-        <a href="https://github.com/bilalgursen/liquid-glass" target="_blank" rel="noreferrer">
-          Star on GitHub
+        <a href="/docs">
+          Read the docs
         </a>
       </GlassButton>
     </div>
@@ -377,8 +377,6 @@ Two buttons that come near each other melt into one body, as two drops of liquid
 - The glass canvas is `aria-hidden`; only your label is announced.
 - Icon-only buttons need an `aria-label`.
 
-Source: https://liquidglass.onemorethink.dev/docs/button
-
 # GlassActionButton
 
 > A button for one async action. Its arrow floats apart as a glass droplet; press it and the droplet melts into the body, and stays.
@@ -443,7 +441,7 @@ export default function Demo() {
 - More than one per screen: the droplet is the kit's one gooey effect, keep it special.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/action-button.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/action-button.json
 ```
 
 ## Usage
@@ -565,8 +563,6 @@ This is Sweep (`sweepPage` of `glass-sweep.ts`), called from the button: `onActi
 - A `role="status"` region announces the pending and success labels.
 - With reduced motion the droplet and labels switch without animation, and `sweep` plays nothing: the page just turns.
 
-Source: https://liquidglass.onemorethink.dev/docs/action-button
-
 # GlassTabs
 
 > A segmented control whose selection travels as a glass lens.
@@ -629,7 +625,7 @@ export default function Demo() {
 - Long lists of options: use a select.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/tabs.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/tabs.json
 ```
 
 > The behaviour (one tab stop, arrow keys, a hidden radio per option for forms) comes from UI SDK's segmented control, so Tabs needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -779,8 +775,6 @@ export default function Demo() {
 - Icon-only options take an `aria-label` each.
 - With reduced motion the pill simply jumps.
 
-Source: https://liquidglass.onemorethink.dev/docs/tabs
-
 # GlassBadge
 
 > A small glass badge with its text flowing through the lens.
@@ -818,7 +812,7 @@ export default function Demo() {
 - Several on one screen: the motion competes.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/badge.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/badge.json
 ```
 
 ## Usage
@@ -1065,8 +1059,6 @@ Without a position class the badge sits in the line like any inline element. Giv
 - The text is announced once, not as a loop.
 - With reduced motion the text stands still, centred.
 
-Source: https://liquidglass.onemorethink.dev/docs/badge
-
 # GlassSlideToConfirm
 
 > A slide-to-confirm track. Drag its glass thumb to the end to run one deliberate action; let go early and it springs back.
@@ -1144,7 +1136,7 @@ export default function Demo() {
 - Consequences people must read first: use a dialog.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/slide-to-confirm.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/slide-to-confirm.json
 ```
 
 ## Usage
@@ -1225,8 +1217,6 @@ Colour the fill with `fillClassName`: its `bg-*` is the fill, its `text-*` is th
 - Success is never colour alone: the chevron becomes a check and the label is written beside it.
 - Vertical page scroll still works over the control on touch. With reduced motion each state shows at once.
 
-Source: https://liquidglass.onemorethink.dev/docs/slide-to-confirm
-
 # GlassCard
 
 > A card made of frosted glass. Your content sits on it; its face blurs and tints whatever lies behind so the text stays readable, and its rim pulls it towards the centre.
@@ -1286,8 +1276,8 @@ function useToday() {
 export default function Demo() {
   const today = useToday()
   const events = [
-    { title: 'Visit my GitHub', note: 'github.com/bilalgursen', href: 'https://github.com/bilalgursen', colour: '#0a84ff' },
-    { title: 'Star liquid-glass', note: 'Leave a star on the repo', href: 'https://github.com/bilalgursen/liquid-glass', colour: '#ff6b3d' },
+    { title: 'Design review', note: '10:00 · Studio', href: '/calendar/design-review', colour: '#0a84ff' },
+    { title: 'Team standup', note: '14:30 · Room 4', href: '/calendar/standup', colour: '#ff6b3d' },
   ]
   return (
     // Where the two cards do not fit side by side (a phone), only the first one shows, centred on the two rows.
@@ -1321,7 +1311,7 @@ export default function Demo() {
         <ul className="flex flex-col gap-2">
           {events.map((e) => (
             <li key={e.title}>
-              <a href={e.href} target="_blank" rel="noreferrer" className="flex items-stretch gap-2.5 rounded-sm">
+              <a href={e.href} className="flex items-stretch gap-2.5 rounded-sm">
                 <span className="w-1 shrink-0 rounded-full" style={{ background: e.colour }} />
                 <span>
                   <span className="block text-[13px] leading-tight font-semibold">{e.title}</span>
@@ -1349,7 +1339,7 @@ export default function Demo() {
 - One clickable action: use GlassButton.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/card.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/card.json
 ```
 
 ## Usage
@@ -1499,8 +1489,6 @@ The rim pulls what is behind towards the card's centre, by 6.5% of the viewport,
 - The glass canvas is `aria-hidden`; only your content is read.
 - Content that moves behind it should respect reduced motion: the rows above stop.
 
-Source: https://liquidglass.onemorethink.dev/docs/card
-
 # RangeSlider
 
 > A range slider with a glass thumb: a small pill at rest that opens into a wide lens while you hold it.
@@ -1530,7 +1518,7 @@ export default function Demo() {
 - Confirming one action: that is Slide to Confirm.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/slider.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/slider.json
 ```
 
 > Slider, Switch and Checkbox are drawn by their own renderer, in plain WebGL2 with no graphics library, and take their behaviour (keyboard, the label, the input a form reads) from UI SDK: `@ui-sdk/core` and `@ui-sdk/react`. The install command adds both; UI SDK is in beta, so it is added at the exact version this was built on.
@@ -1595,8 +1583,6 @@ export default function Demo() {
 - The `label` names the input.
 - With reduced motion the glass follows without springs.
 
-Source: https://liquidglass.onemorethink.dev/docs/slider
-
 # Switch
 
 > An on/off toggle whose knob swells into a clear lens while it crosses the track.
@@ -1622,7 +1608,7 @@ export default function Demo() {
 - More than two states: use Tabs.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/switch.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/switch.json
 ```
 
 ## Usage
@@ -1682,8 +1668,6 @@ export default function Demo() {
 - The `label` is a real `<label>` tied to the button.
 - With reduced motion the knob simply jumps.
 
-Source: https://liquidglass.onemorethink.dev/docs/switch
-
 # Checkbox
 
 > A checkbox under a cap of clear glass: the box and its mark are always seen through the lens.
@@ -1715,7 +1699,7 @@ export default function Demo() {
 - One choice out of several: use Tabs.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/checkbox.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/checkbox.json
 ```
 
 ## Usage
@@ -1773,8 +1757,6 @@ export default function Demo() {
 - A `<button role="checkbox">` with `aria-checked`: Space toggles it.
 - The `label` is a real `<label>` tied to the button.
 - With reduced motion the mark and the cap change without springs.
-
-Source: https://liquidglass.onemorethink.dev/docs/checkbox
 
 # GlassSelect
 
@@ -1836,7 +1818,7 @@ export default function Demo() {
 - Several of these on one screen: one stretching list is a moment, a form full of them is noise.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/select.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/select.json
 ```
 
 > The behaviour (keyboard, typeahead, focus, positioning, ARIA) comes from UI SDK, so Select needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -1914,8 +1896,6 @@ const popup = useGlassPopup()
 - Arrow keys, Home and End move through the options, typing a letter jumps to a match, Enter selects, Escape closes and returns focus to the button. Disabled options are skipped.
 - With reduced motion the list opens and closes at once, with no stretch or jolt.
 - Without WebGL2 it is a plain frosted list.
-
-Source: https://liquidglass.onemorethink.dev/docs/select
 
 # GlassButtonGroup
 
@@ -2025,7 +2005,7 @@ export default function Demo() {
 - Unrelated actions: one body says they belong together.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/button-group.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/button-group.json
 ```
 
 > The group is a toolbar, and its behaviour (one tab stop, the arrow keys between its items, disabled items that stay reachable, ARIA) comes from UI SDK, so Button Group needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -2208,8 +2188,6 @@ export default function Demo() {
 - Icon-only items need an `aria-label`. Separators are `role="separator"`.
 - Without WebGL2 it keeps its plain CSS colour.
 
-Source: https://liquidglass.onemorethink.dev/docs/button-group
-
 # GlassDropdownMenu
 
 > A menu of actions that swells out of the control that opens it as one body of glass: a button of its own, or a whole Button Group.
@@ -2292,7 +2270,7 @@ export default function Demo() {
 - Several of these on one screen: one stretching list is a moment, many are noise.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/dropdown-menu.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/dropdown-menu.json
 ```
 
 > The behaviour (keyboard, typeahead, focus, positioning, ARIA) comes from UI SDK, so Dropdown Menu needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -2534,8 +2512,6 @@ export default function Demo() {
 - An icon-only trigger needs an `aria-label`.
 - With reduced motion the list opens and closes at once. Without WebGL2 it is a plain frosted list.
 
-Source: https://liquidglass.onemorethink.dev/docs/dropdown-menu
-
 # GlassPopover
 
 > A small surface its button unfolds into, right where the button is: the button lets go of its label, its glass grows over it into the popover and settles, and closing folds it back.
@@ -2612,7 +2588,7 @@ export default function Demo() {
 - A hint shown on hover: the button is hidden while the popover is out, so it must be pressed.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/popover.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/popover.json
 ```
 
 > The behaviour (the top layer, positioning, focus, Escape, the outside press, ARIA) comes from UI SDK, so Popover needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -2690,8 +2666,6 @@ const popup = useGlassPopup({ opening: 'morph' })
 - Focus moves into the popover as it opens. Escape, a press outside, focus leaving and every Close part close it, and focus returns to the button.
 - An icon-only button needs an `aria-label`.
 - With reduced motion the popover opens and closes at once. Without WebGL2 it is a plain frosted panel.
-
-Source: https://liquidglass.onemorethink.dev/docs/popover
 
 # GlassMenu
 
@@ -2789,7 +2763,7 @@ export default function Demo() {
 - A short form or a note about one control: use Popover.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/menu.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/menu.json
 ```
 
 > The behaviour (keyboard, typeahead, focus, submenus, positioning, ARIA) comes from UI SDK, so Menu needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -3131,8 +3105,6 @@ Menu is built on `GlassPopup`: `useGlassPopup({ opening: 'grow' })` gives any co
 - An icon-only button needs an `aria-label`.
 - With reduced motion the menu opens and closes at once. Without WebGL2 it is a plain frosted list.
 
-Source: https://liquidglass.onemorethink.dev/docs/menu
-
 # GlassSearch
 
 > A search field that looks in several layers at once. Left empty, it lets its layers bud off its end as droplets; typed in, they melt back and the field grows down into its results.
@@ -3242,7 +3214,7 @@ export default function Demo() {
 - Filtering one list of one kind of thing: a plain input does it. The layers are the point here.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/search.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/search.json
 ```
 
 > The behaviour (the list, the highlight and arrow keys, Enter, the announcements, ARIA) comes from UI SDK's Command, so Search needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -3333,8 +3305,6 @@ const layers: GlassSearchLayer[] = [
 - With reduced motion the droplets and the results appear at once, with no budding or growth.
 - Without WebGL2 it is a plain frosted field with round buttons at its end.
 
-Source: https://liquidglass.onemorethink.dev/docs/search
-
 # GlassDialog
 
 > A pane of glass that rises over the whole page: the page dims and waits, the pane comes up in the middle of the screen in Card's frosted glass, a little past its size, then settled, and keeps the focus until it is closed.
@@ -3415,7 +3385,7 @@ export default function Demo() {
 - News that asks nothing of the visitor (saved, copied): do not take the page away for it.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/dialog.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/dialog.json
 ```
 
 > The behaviour (the top layer, the inert page, the focus trap, Escape, the outside press, forms, ARIA) comes from UI SDK, so Dialog needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -3668,8 +3638,6 @@ The pane is never a scroll box itself: the glass is drawn a little past its edge
 - An icon-only trigger or Close part needs an `aria-label`.
 - With reduced motion the pane only fades. Without WebGL2 it is a plain frosted panel.
 
-Source: https://liquidglass.onemorethink.dev/docs/dialog
-
 # GlassAccordion
 
 > A list of glass pills that each open into a card: the pill grows in width and height into a card with its content while the others make room, and up and down buttons step from card to card. A block of tiles that part is its other form.
@@ -3752,7 +3720,7 @@ export default function Demo() {
 - Content everyone needs to read: do not hide it behind a press.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/accordion.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/accordion.json
 ```
 
 > The behaviour (which items are open, the keyboard, the headings, ARIA, find in page) comes from UI SDK, so Accordion needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -3926,8 +3894,6 @@ Closed content leaves the page. `keepMounted` keeps it in the HTML, hidden, so a
 - Closed content is out of the page, or hidden with `keepMounted`, so it is never read or focused while closed.
 - With reduced motion a card or a tile takes its size at once and the content only fades. Without WebGL2 the pills and the tiles are plain frosted panels.
 
-Source: https://liquidglass.onemorethink.dev/docs/accordion
-
 # GlassToaster
 
 > News that arrives on the page: the page leans in towards the place where a toast is about to stand, the toast comes up out of it, and a ripple runs out as the page lets go. Toasts pile up behind the newest one; press the pile and it opens into a list under a header of glass buttons that shows less or clears it. Each toast is swiped away.
@@ -4006,7 +3972,7 @@ export default function Demo() {
 - Every row checked or every key typed: the page leaning in marks a moment, and a moment that repeats is noise. Keep such toasts rare, or give the toaster `gather={false}`.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/toast.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/toast.json
 ```
 
 > The behaviour (the queue and its timers, the top layer, the stack's measures, the swipe, F6 and Escape, the announcements to screen readers) comes from UI SDK, so Toast needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
@@ -4254,8 +4220,6 @@ page?.end()
 - The timers wait while the pointer or focus is in the stack, while the page is hidden and while its window is inactive.
 - With reduced motion the page stays still and a toast only fades. Without WebGL2 it is a plain frosted panel, and the page stays still too.
 
-Source: https://liquidglass.onemorethink.dev/docs/toast
-
 # sweepPage
 
 > A page that turns behind a wave of colour: the page leans in towards where the wave will come from while the work runs and is struck further in when it is done, a wave crosses the screen, bending and blurring the page as it passes and leaving its colour on the edges, and the next page is there behind it. You choose where it comes from and what it is coloured with.
@@ -4356,7 +4320,7 @@ export default function Demo() {
 - News nobody asked for: that is Toast. Its page leans in the same way, and stays the same page.
 
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/sweep.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/sweep.json
 ```
 
 > Sweep needs no package and is not a React component: it is a function you call. The turn is a view transition (the View Transitions API), and the band and the lean are drawn with WebGL. Where one of them is missing, or with reduced motion on, `sweepPage` plays nothing and returns `false`: turn the page yourself, as the examples do. It brings its own CSS, added to the page on the first sweep.
@@ -4610,5 +4574,3 @@ function turnTheme(next: 'light' | 'dark', button: Element) {
 | `pullPage(slider, from?)` | `(Element, from?) => () => void` | — | The page leans in as a slide is pulled, before its sweep; `slider` is the element with `role="slider"`. Returns what stops it. |
 | `warmSweep(control?, from?)` | `(Element?, from?) => () => void` | — | Makes what the first sweep needs ahead of it, while the page is idle: the lean's picture of the page and the shaders of the lean and of the wave. Made as they are first needed, they are made in the middle of the gesture, and the first turn drops frames a repeat does not. `pullPage` calls it by itself, `SWEEP.warm` ms after it is called (0: never); call it yourself for a sweep that starts from a button. Returns what stops it. |
 | `SWEEP` | `object` | — | The defaults every sweep reads as it begins: `from`, `colors`, and the numbers of the turn (see above). |
-
-Source: https://liquidglass.onemorethink.dev/docs/sweep

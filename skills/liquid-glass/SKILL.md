@@ -1,21 +1,21 @@
 ---
 name: liquid-glass
-description: Adds liquid glass UI to a React app with Liquid Glass UI (bilalgursen/liquid-glass). Copy-paste components drawn in WebGL2, one verb each, installed as the real files instead of re-implemented. Use when the user asks for liquid glass, glassmorphism with real refraction, Apple-style glass, glass buttons, cards or widgets, glass tabs, sliders, switches, toggles or checkboxes, glass selects, menus, popovers, dialogs, modals, accordions or search fields, gooey or droplet buttons, slide to confirm / slide to pay / slide to unlock, a whole screen built from glass controls, or mentions Liquid Glass UI.
+description: Adds liquid glass UI to a React app with Liquid Glass UI (2KU77B0N3S/liquid-glass). Copy-paste components drawn in WebGL2, one verb each, installed as the real files instead of re-implemented. Use when the user asks for liquid glass, glassmorphism with real refraction, Apple-style glass, glass buttons, cards or widgets, glass tabs, sliders, switches, toggles or checkboxes, glass selects, menus, popovers, dialogs, modals, accordions or search fields, gooey or droplet buttons, slide to confirm / slide to pay / slide to unlock, a whole screen built from glass controls, or mentions Liquid Glass UI.
 ---
 
 # Liquid Glass UI
 
 This skill installs the kit's components, picks the right one for a need and puts them together in a screen. Each component does one thing, named by a verb, and is drawn by an engine whose look depends on exact constants.
 
-Docs: https://liquidglass.onemorethink.dev. Every page also exists as Markdown (`/docs/<page>.md`), and `/llms-full.txt` holds all of them.
+Docs for this skill live in `references/components.md` and `references/layout.md`. Registry JSON is vendored in `registry/`. Do not fetch a live third-party docs or registry URL to install.
 
 Writing a shader, restyling the glass or changing how a component moves is not this skill's: the files are installed as they are. Motion and visual polish of the page around the glass belong to the project's own conventions.
 
 ## Hard rules
 
-1. **Install, never re-implement.** Use the shadcn command below, or copy the files from https://github.com/bilalgursen/liquid-glass/tree/main/src/components byte for byte. Do not write your own shader, port the engine to another library, "simplify" it or translate identifiers.
+1. **Install, never re-implement.** Use the pinned shadcn command below with this skill's vendored registry, or copy the files from https://github.com/2KU77B0N3S/liquid-glass/tree/e02835cd98ed050471b017bdecff44c73a7ee37b/src/components/liquid-glass byte for byte. Do not write your own shader, port the engine to another library, "simplify" it or translate identifiers.
 2. **Do not edit files in `components/liquid-glass/`.** Customise only through documented props, `className` (`bg-*`, `text-*`, sizes, position) and the `--glass-tint` CSS variable.
-3. **Copy the examples as they are.** The code in `references/components.md` is the exact source of each live demo.
+3. **Copy component usage, not demo filler.** `references/components.md` shows how to import each component and which props to pass. Take that usage (imports, props, composition). Do not paste demo-only content into the user's app: sample headlines, calendar filler, promotional links, star/follow prompts, or personal GitHub profile URLs. Replace labels, data and hrefs with the user's own.
 4. **Check the stack first.** React 19, Tailwind CSS v4 and an `@/` import alias to the source folder. The files already start with `"use client"`.
 
 ## Pick by the verb
@@ -47,9 +47,21 @@ One need, one component. They never overlap.
 
 ## Install
 
+The registry JSON is vendored in this skill at `registry/<item>.json` (generated from this repository). Pin the shadcn CLI; never `@latest`.
+
 ```bash
-npx shadcn@latest add https://liquidglass.onemorethink.dev/r/<item>.json
+npx shadcn@4.24.1 add ./registry/<item>.json
 ```
+
+Run that from this skill directory, or pass the absolute path to the JSON file.
+
+The same files are on this fork:
+
+```bash
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass/main/skills/liquid-glass/registry/<item>.json
+```
+
+To copy by hand, take `src/components/liquid-glass/` from https://github.com/2KU77B0N3S/liquid-glass/tree/e02835cd98ed050471b017bdecff44c73a7ee37b/src/components/liquid-glass into the project as `components/liquid-glass/`.
 
 Everything except `GlassActionButton`, `GlassBadge`, `GlassSlideToConfirm` and `GlassCard` takes its behaviour from UI SDK and needs `@ui-sdk/core` and `@ui-sdk/react`. UI SDK is in beta: keep the exact versions the install adds. Those four have no npm dependencies.
 
@@ -230,5 +242,5 @@ Look for each of these in what you wrote.
 ## Reference
 
 - `references/layout.md` — building a whole screen: the rules above with their recipes, a toolbar done well and done badly, and an editor shell.
-- `references/components.md` — every component page: live example source, props table.
-- Turkish docs: https://liquidglass.onemorethink.dev/tr/docs
+- `references/components.md` — every component page: usage samples (imports, props, composition) and the props table. Copy how the component is called, not demo filler.
+- `registry/` — vendored shadcn items for the pinned install command.

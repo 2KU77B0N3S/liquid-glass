@@ -3,6 +3,17 @@
 export const SITE_ORIGIN = 'https://liquidglass.onemorethink.dev'
 export const REPO_URL = 'https://github.com/bilalgursen/liquid-glass'
 
+/** This fork: agents copy and install from here, not from a live third-party registry. */
+export const SOURCE_REPO = 'https://github.com/2KU77B0N3S/liquid-glass'
+/** Component sources at this commit (the kit files; this change does not edit them). */
+export const SOURCE_REF = 'e02835cd98ed050471b017bdecff44c73a7ee37b'
+/** Pinned shadcn CLI. Never `@latest` in install commands the skill or docs emit. */
+export const SHADCN_VERSION = '4.24.1'
+export const SKILL_REGISTRY = 'skills/liquid-glass/registry'
+const SOURCE_RAW = 'https://raw.githubusercontent.com/2KU77B0N3S/liquid-glass'
+/** Pinned tree of the kit files agents may copy. */
+export const SOURCE_COMPONENTS = `${SOURCE_REPO}/tree/${SOURCE_REF}/src/components/liquid-glass`
+
 export const LOCALES = ['en', 'tr'] as const
 export type Locale = (typeof LOCALES)[number]
 export const DEFAULT_LOCALE: Locale = 'en'
@@ -21,8 +32,11 @@ export type PackageManager = (typeof PACKAGE_MANAGERS)[number]
 
 const RUNNERS: Record<PackageManager, string> = { pnpm: 'pnpm dlx', npm: 'npx', yarn: 'yarn dlx', bun: 'bunx --bun' }
 
-/** The shadcn CLI command that installs one registry item. */
-export const installCommand = (item: string, pm: PackageManager = 'npm') => `${RUNNERS[pm]} shadcn@latest add ${SITE_ORIGIN}/r/${item}.json`
+/** Raw GitHub URL of a vendored registry item on this fork. */
+export const registryItemUrl = (item: string, ref: string = 'main') => `${SOURCE_RAW}/${ref}/${SKILL_REGISTRY}/${item}.json`
+
+/** The shadcn CLI command that installs one registry item (pinned CLI + this fork). */
+export const installCommand = (item: string, pm: PackageManager = 'npm') => `${RUNNERS[pm]} shadcn@${SHADCN_VERSION} add ${registryItemUrl(item)}`
 
 /** A localized string. */
 export type L = { en: string; tr: string }

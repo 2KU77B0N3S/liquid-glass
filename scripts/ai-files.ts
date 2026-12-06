@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node
 import { dirname, join, normalize, relative } from 'node:path'
 
 import { CATALOG, CHANGE_KINDS, GROUPS, PAGES, REGISTRY, RELEASES, minorOf, pageBySlug, type Block, type DocPage, type RegistryItem } from '../src/docs/content'
-import { REPO_URL, SITE_ORIGIN, installCommand, localizedPath, type Locale } from '../src/site/i18n'
+import { SHADCN_VERSION, SITE_ORIGIN, SKILL_REGISTRY, SOURCE_COMPONENTS, SOURCE_REPO, installCommand, localizedPath, type Locale } from '../src/site/i18n'
 
 const ROOT = join(import.meta.dirname, '..')
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
@@ -63,7 +63,7 @@ function registryItem(item: RegistryItem) {
     dependencies: [...new Set([...packages, ...(item.dependencies ?? [])])].sort().map((p) => `${p}@${VERSIONS[p] ?? 'latest'}`),
     ...(item.cssVars ? { cssVars: item.cssVars } : {}),
     ...(item.css ? { css: item.css } : {}),
-    docs: `Docs: ${SITE_ORIGIN}/docs/${item.docs ?? item.name}.md — copy verbatim; customise through props and classes only.`,
+    docs: `Install these component files unchanged (customise through documented props, className and --glass-tint). Demo UIs are usage samples: do not paste their filler copy, promotional links or sample data into an app.`,
     categories: ['liquid-glass'],
     files: files.map((path) => ({
       path,
@@ -81,7 +81,7 @@ const md = (s: string) => s // the source strings are already Markdown (`code`, 
 /** Agents get the export they import (GlassButton); the site shows the shorter docs title. */
 const nameOf = (p: DocPage, locale: Locale) => p.name ?? p.title[locale]
 
-function blockToMd(b: Block, locale: Locale): string {
+function blockToMd(b: Block, locale: Locale, forSkill = false): string {
   switch (b.type) {
     case 'p':
       return md(b.text[locale])
@@ -102,33 +102,41 @@ function blockToMd(b: Block, locale: Locale): string {
       return [`**${use}**`, '', ...b.use.map((i) => `- ${md(i[locale])}`), '', `**${avoid}**`, '', ...b.avoid.map((i) => `- ${md(i[locale])}`)].join('\n')
     }
     case 'index':
-      return CATALOG.map(
-        (p, i) =>
-          `${String(i + 1).padStart(2, '0')}. **${p.verb?.[locale]}** — [${nameOf(p, locale)}](${SITE_ORIGIN}${localizedPath(`/docs/${p.slug}`, locale)}): ${(p.signature ?? p.description)[locale]}`,
-      ).join('\n')
+      return CATALOG.map((p, i) => {
+        const n = String(i + 1).padStart(2, '0')
+        const title = nameOf(p, locale)
+        const desc = (p.signature ?? p.description)[locale]
+        if (forSkill) return `${n}. **${p.verb?.[locale]}** — ${title}: ${desc}`
+        return `${n}. **${p.verb?.[locale]}** — [${title}](${SITE_ORIGIN}${localizedPath(`/docs/${p.slug}`, locale)}): ${desc}`
+      }).join('\n')
     case 'props': {
       const head = locale === 'tr' ? '| Prop | Tür | Varsayılan | Açıklama |' : '| Prop | Type | Default | Description |'
       const rows = b.rows.map((r) => `| \`${r.name}\` | \`${r.type.replace(/\|/g, '\\|')}\` | ${r.default ? `\`${r.default}\`` : '—'} | ${r.description[locale]} |`)
       return [head, '| --- | --- | --- | --- |', ...rows].join('\n')
     }
+    default: {
+      const _exhaustive: never = b
+      return _exhaustive
+    }
   }
 }
 
-export function pageToMarkdown(page: DocPage, locale: Locale): string {
+export function pageToMarkdown(page: DocPage, locale: Locale, opts?: { forSkill?: boolean }): string {
   const parts = [`# ${nameOf(page, locale)}`, `> ${page.description[locale]}`]
   if (page.hero) parts.push(`\`\`\`tsx\n${demoSource(page.hero)}\n\`\`\``)
-  for (const b of page.blocks) parts.push(blockToMd(b, locale))
-  parts.push(`Source: ${SITE_ORIGIN}${localizedPath(`/docs/${page.slug}`, locale)}`)
+  for (const b of page.blocks) parts.push(blockToMd(b, locale, opts?.forSkill))
+  if (!opts?.forSkill) parts.push(`Source: ${SITE_ORIGIN}${localizedPath(`/docs/${page.slug}`, locale)}`)
   return parts.join('\n\n') + '\n'
 }
 
 const RULES = `## Rules for AI agents
 
-1. Install with the shadcn CLI command shown on each page, or copy the files from ${REPO_URL}/tree/main/src/components/liquid-glass verbatim. Never re-implement, port or "simplify" the engine or shader: the look depends on its exact constants.
+1. Install with the pinned shadcn CLI command shown on each page (\`shadcn@${SHADCN_VERSION}\`, never \`@latest\`), using this fork's vendored registry in \`${SKILL_REGISTRY}/<item>.json\`, or copy the files from ${SOURCE_COMPONENTS}. Never re-implement, port or "simplify" the engine or shader: the look depends on its exact constants.
 2. Customise only through the documented props and class names (\`className\`, \`bg-*\`, \`text-*\`, \`--glass-tint\`).
-3. The components, one verb each: GlassButton (press), GlassActionButton (merge), GlassTabs (travel), GlassBadge (flow), GlassSlideToConfirm (drag), GlassCard (hold), GlassButtonGroup (share), RangeSlider (slide), Switch (flip), Checkbox (tick), GlassSelect (stretch), GlassDropdownMenu (open), GlassPopover (unfold), GlassMenu (grow), GlassSearch (find), GlassDialog (rise), GlassAccordion (part), GlassToaster (arrive), sweepPage (turn: a function, from \`glass-sweep\`, that turns a whole page behind a band of colour). Pick by the verb; they never overlap. GlassButton, GlassTabs, GlassSelect, GlassDropdownMenu, GlassPopover, GlassMenu, GlassSearch, GlassDialog, GlassToaster, RangeSlider, Switch and Checkbox take their behaviour from UI SDK and need \`@ui-sdk/core\` and \`@ui-sdk/react\`; RangeSlider, Switch and Checkbox (imported from \`controls/\`) also need \`three\`; GlassSelect, GlassDropdownMenu, GlassPopover, GlassMenu, GlassSearch, GlassDialog and GlassToaster (with \`toast()\`) are imported from \`glass-select\`, \`glass-dropdown-menu\`, \`glass-popover\`, \`glass-menu\`, \`glass-search\`, \`glass-dialog\` and \`glass-toast\`. The rest have zero npm dependencies. They all wrap your own DOM. GlassActionButton's arrow is a gooey droplet that floats apart and melts into the body when pressed; GlassSelect's list stretches out of its button on a gooey neck, and GlassPopup (ships with it) puts that on your own menu or popover; GlassSearch's layers bud off the empty field as gooey droplets (give it \`layers\`, each with \`items\` or an async \`search\`). For your own tabs markup (Radix Tabs), GlassLens ships with GlassTabs; for a router link, use \`<GlassButton asChild>\`.
-4. Requirements: React 19, Tailwind CSS v4, an \`@/\` alias to the source folder.
-5. Building a whole screen (an editor, a dashboard), not one control: read ${SITE_ORIGIN}/docs/layout.md first. Panels are plain elements, glass is for the controls; a row of controls is 40 or 48 px and everything in it takes the \`size\` that gives that height; use icons (the kit ships none: install one, the examples use Hugeicons: \`@hugeicons/react\` with \`@hugeicons/core-free-icons\`) with an \`aria-label\` on an icon alone; keep one scale of gaps and separate glass buttons 8 px or more apart; \`GlassBadge\` holds one short word.`
+3. Component files are copied as-is. Demo source shows how to call them (imports, props, composition). Replace sample copy, events, headlines and URLs with the user's own. Never add author promotion, star/follow prompts or personal profile links to the user's app.
+4. The components, one verb each: GlassButton (press), GlassActionButton (merge), GlassTabs (travel), GlassBadge (flow), GlassSlideToConfirm (drag), GlassCard (hold), GlassButtonGroup (share), RangeSlider (slide), Switch (flip), Checkbox (tick), GlassSelect (stretch), GlassDropdownMenu (open), GlassPopover (unfold), GlassMenu (grow), GlassSearch (find), GlassDialog (rise), GlassAccordion (part), GlassToaster (arrive), sweepPage (turn: a function, from \`glass-sweep\`, that turns a whole page behind a band of colour). Pick by the verb; they never overlap. GlassButton, GlassTabs, GlassSelect, GlassDropdownMenu, GlassPopover, GlassMenu, GlassSearch, GlassDialog, GlassToaster, RangeSlider, Switch and Checkbox take their behaviour from UI SDK and need \`@ui-sdk/core\` and \`@ui-sdk/react\`; RangeSlider, Switch and Checkbox (imported from \`controls/\`) also need \`three\`; GlassSelect, GlassDropdownMenu, GlassPopover, GlassMenu, GlassSearch, GlassDialog and GlassToaster (with \`toast()\`) are imported from \`glass-select\`, \`glass-dropdown-menu\`, \`glass-popover\`, \`glass-menu\`, \`glass-search\`, \`glass-dialog\` and \`glass-toast\`. The rest have zero npm dependencies. They all wrap your own DOM. GlassActionButton's arrow is a gooey droplet that floats apart and melts into the body when pressed; GlassSelect's list stretches out of its button on a gooey neck, and GlassPopup (ships with it) puts that on your own menu or popover; GlassSearch's layers bud off the empty field as gooey droplets (give it \`layers\`, each with \`items\` or an async \`search\`). For your own tabs markup (Radix Tabs), GlassLens ships with GlassTabs; for a router link, use \`<GlassButton asChild>\`.
+5. Requirements: React 19, Tailwind CSS v4, an \`@/\` alias to the source folder.
+6. Building a whole screen (an editor, a dashboard), not one control: read this repository's \`skills/liquid-glass/references/layout.md\` first. Panels are plain elements, glass is for the controls; a row of controls is 40 or 48 px and everything in it takes the \`size\` that gives that height; use icons (the kit ships none: install one, the examples use Hugeicons: \`@hugeicons/react\` with \`@hugeicons/core-free-icons\`) with an \`aria-label\` on an icon alone; keep one scale of gaps and separate glass buttons 8 px or more apart; \`GlassBadge\` holds one short word.`
 
 function llmsIndex(): string {
   const lines = [
@@ -144,7 +152,7 @@ function llmsIndex(): string {
     for (const p of PAGES.filter((x) => x.group === g.id)) lines.push(`- [${nameOf(p, 'en')}](${SITE_ORIGIN}/docs/${p.slug}.md): ${p.description.en}`)
     lines.push('')
   }
-  lines.push('## Optional', '', `- [Full documentation in one file](${SITE_ORIGIN}/llms-full.txt)`, `- [Changelog](${SITE_ORIGIN}/changelog.md)`, `- [Türkçe dokümantasyon](${SITE_ORIGIN}/tr/docs/introduction.md)`, `- [Source code](${REPO_URL})`, '')
+  lines.push('## Optional', '', `- [Full documentation in one file](${SITE_ORIGIN}/llms-full.txt)`, `- [Changelog](${SITE_ORIGIN}/changelog.md)`, `- [Türkçe dokümantasyon](${SITE_ORIGIN}/tr/docs/introduction.md)`, `- [Source code](${SOURCE_REPO})`, '')
   return lines.join('\n')
 }
 
@@ -195,12 +203,29 @@ export function generateAiFiles() {
       {
         $schema: 'https://ui.shadcn.com/schema/registry.json',
         name: 'liquid-glass',
-        homepage: SITE_ORIGIN,
+        homepage: SOURCE_REPO,
         items: items.map(({ content: _c, ...rest }: any) => ({ ...rest, files: rest.files.map(({ content: _x, ...f }: any) => f) })),
       },
       null,
       2,
     ) + '\n',
+  )
+
+  // Vendored registry for the skill (committed). Agents install from these
+  // files with a pinned shadcn CLI instead of fetching a live registry.
+  rmSync(join(ROOT, SKILL_REGISTRY), { recursive: true, force: true })
+  for (const item of items) write(`${SKILL_REGISTRY}/${item.name}.json`, JSON.stringify(item, null, 2) + '\n')
+  write(
+    `${SKILL_REGISTRY}/README.md`,
+    [
+      '<!-- Generated from src/docs/content.ts by scripts/ai-files.ts. Do not edit by hand. -->',
+      '',
+      '# Vendored shadcn registry',
+      '',
+      `Each \`<item>.json\` is the shadcn registry item for this kit, generated from \`src/components/liquid-glass/\` in this repository.`,
+      `Install with \`npx shadcn@${SHADCN_VERSION} add ./<item>.json\` from this directory. Never \`shadcn@latest\`.`,
+      '',
+    ].join('\n'),
   )
 
   // The skill's reference: every page of the components, in English.
@@ -209,9 +234,9 @@ export function generateAiFiles() {
     [
       '<!-- Generated from src/docs/content.ts by scripts/ai-files.ts. Do not edit by hand. -->',
       '',
-      ...PAGES.filter((p) => p.group !== 'start').map((p) => pageToMarkdown(p, 'en')),
+      ...PAGES.filter((p) => p.group !== 'start').map((p) => pageToMarkdown(p, 'en', { forSkill: true })),
     ].join('\n'),
   )
   // And the page on building a whole screen, which the skill points to by name.
-  write('skills/liquid-glass/references/layout.md', ['<!-- Generated from src/docs/content.ts by scripts/ai-files.ts. Do not edit by hand. -->', '', pageToMarkdown(pageBySlug('layout')!, 'en')].join('\n'))
+  write('skills/liquid-glass/references/layout.md', ['<!-- Generated from src/docs/content.ts by scripts/ai-files.ts. Do not edit by hand. -->', '', pageToMarkdown(pageBySlug('layout')!, 'en', { forSkill: true })].join('\n'))
 }

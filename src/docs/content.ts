@@ -542,12 +542,12 @@ export function Toolbar() {
         ],
       },
       h('Install the skill', 'Skill\'i kur'),
-      { type: 'code', title: 'terminal', code: `npx skills add bilalgursen/liquid-glass` },
+      { type: 'code', title: 'terminal', code: `npx skills add 2KU77B0N3S/liquid-glass` },
       {
         type: 'p',
         text: t(
-          'The skill teaches an agent which component fits which need, the install command, the props, and the rule that matters most: copy the files verbatim and customise only through props and classes.',
-          'Skill, ajana hangi bileşenin hangi ihtiyaca uyduğunu, kurulum komutunu, prop\'ları ve en önemli kuralı öğretir: dosyaları birebir kopyala, yalnız prop ve sınıflarla özelleştir.',
+          'The skill teaches an agent which component fits which need, the pinned install command, the props, and the rule that matters most: copy the component files as they are and customise only through props and classes. Demo copy, sample events and URLs are usage samples, not content to paste into an app.',
+          'Skill, ajana hangi bileşenin hangi ihtiyaca uyduğunu, sabitlenmiş kurulum komutunu, prop\'ları ve en önemli kuralı öğretir: bileşen dosyalarını olduğu gibi kopyala, yalnız prop ve sınıflarla özelleştir. Demo metinleri, örnek olaylar ve URL\'ler kullanım örnekleridir; bir uygulamaya yapıştırılacak içerik değildir.',
         ),
       },
       h('A prompt that works', 'İşe yarayan bir istem'),
@@ -555,8 +555,8 @@ export function Toolbar() {
         type: 'code',
         title: 'prompt',
         code: `Add a glass "Deploy" button that shows Deploying… then Deployed ✓.
-Use Liquid Glass UI (https://liquidglass.onemorethink.dev/llms.txt):
-install it with the shadcn CLI, use its GlassActionButton as documented,
+Use this repository's Liquid Glass skill and its vendored registry:
+install with npx shadcn@4.24.1 add (never @latest), use GlassActionButton as documented,
 and do not modify the files in components/liquid-glass/.`,
       },
     ],
@@ -3076,6 +3076,37 @@ export type Release = {
 export const CHANGE_KINDS: ChangeKind[] = ['new', 'improved', 'fixed', 'removed']
 
 export const RELEASES: Release[] = [
+  {
+    version: '3.0.22',
+    date: '2026-12-06',
+    title: t('The skill no longer copies demo filler, and install is pinned to this fork.', 'Skill artık demo doldurmasını kopyalamıyor; kurulum bu forka sabitlendi.'),
+    changes: [
+      {
+        kind: 'fixed',
+        page: 'card',
+        text: t(
+          'The Card example is a calendar of ordinary events (Design review, Team standup). It no longer links to a GitHub profile or asks for a star.',
+          'Card örneği sıradan takvim olayları (Design review, Team standup). Artık bir GitHub profiline bağlanmıyor ve yıldız istemiyor.',
+        ),
+      },
+      {
+        kind: 'fixed',
+        page: 'button',
+        text: t(
+          'The asChild example puts the glass on a docs link. It is no longer a Star on GitHub prompt.',
+          'asChild örneği camı bir doküman bağlantısının üstüne koyuyor. Artık bir Star on GitHub çağrısı değil.',
+        ),
+      },
+      {
+        kind: 'fixed',
+        page: 'ai',
+        text: t(
+          'The skill installs from this repository with `shadcn@4.24.1` and vendored registry JSON. It tells agents to copy component usage (imports, props, composition), not demo filler, promotional links or sample data.',
+          'Skill bu depodan kuruluyor, `shadcn@4.24.1` ve depodaki registry JSON ile. Ajanlara bileşen kullanımını (içe aktarmalar, prop\'lar, kompozisyon) kopyalamasını söylüyor; demo doldurmasını, tanıtım bağlantılarını veya örnek veriyi değil.',
+        ),
+      },
+    ],
+  },
   {
     version: '3.0.21',
     date: '2026-12-06',

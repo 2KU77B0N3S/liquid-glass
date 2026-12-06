@@ -116,5 +116,3 @@ Look for each of these in what you built. Each is a mistake a first draft of a s
 - A panel shorter than its column, or `1fr` beside a long list → `min-h-0` on the panel, `minmax(0, 1fr)` on the track, the scrolling inside the panel.
 - A `flex-1` spacer with nothing in it across the top bar → the screen's main control goes there, or the bar closes up.
 - A `GlassSelect` and a `md` button in one row → the row is 48 px: the button takes `lg`.
-
-Source: https://liquidglass.onemorethink.dev/docs/layout
